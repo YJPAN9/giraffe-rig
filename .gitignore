@@ -1,0 +1,33 @@
+# --- Betriebssystem ---
+.DS_Store
+._*
+Thumbs.db
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Node (falls später Pakete dazukommen) ---
+node_modules/
+npm-debug.log*
+
+# --- Temporäres / Logs ---
+*.log
+tmp/
+.cache/
+
+# --- Nebenprodukte der Exporte ---
+# BoneDry legt beim URDF-Export einen Verlustbericht ab
+*.export_loss_report.json
+# Testausgaben von Sculta/BoneDry
+/sculta-setup-check/
+
+# --- Lokale Einstellungen / Geheimnisse ---
+.env
+.env.*
+.claude/settings.local.json
+
+# Hinweis: models/ und images/ werden bewusst versioniert,
+# weil die Website sie direkt lädt (mit tools/build.sh reproduzierbar).

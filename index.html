@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Poly-Giraffe · Rig</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="stage" aria-label="3D-Ansicht">
+      <div id="viewer"></div>
+      <p id="status" class="status" role="status">Modell wird geladen …</p>
+      <p class="hint">Ziehen zum Drehen · Scrollen zum Zoomen · Rechtsklick zum Verschieben</p>
+    </section>
+
+    <aside class="panel">
+      <header>
+        <h1>Giraffe</h1>
+        <p class="sub">Low-Poly-Modell mit Sculta, gerigged mit BoneDry</p>
+        <p class="mode" id="mode" aria-live="polite">–</p>
+      </header>
+
+      <section>
+        <h2>Animation</h2>
+        <div class="chips" id="clips"></div>
+        <div class="row">
+          <button type="button" id="play" class="btn">Pause</button>
+          <label class="speed" for="speed">Tempo</label>
+          <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1">
+          <output id="speed-out" for="speed">1.00×</output>
+        </div>
+      </section>
+
+      <section>
+        <h2>Pose</h2>
+        <p class="note">Ein Regler stoppt die Animation und dreht das Gelenk direkt.</p>
+        <div class="row">
+          <button type="button" id="reset" class="btn">Zurücksetzen</button>
+          <button type="button" id="random" class="btn">Zufallspose</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="show-skeleton"> Skelett anzeigen</label>
+        <div id="joints"></div>
+      </section>
+
+      <footer>
+        <a href="source/giraffe.sculta">giraffe.sculta</a> ·
+        <a href="source/giraffe_rig.bd">giraffe_rig.bd</a> ·
+        <a href="models/giraffe_rigged.glb" download>GLB herunterladen</a>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,231 @@
+{
+  "up": "z",
+  "root": "body",
+  "joints": [
+    {
+      "name": "j_neck",
+      "parent": "body",
+      "child": "neck",
+      "type": "hinge",
+      "anchor": [
+        0.75,
+        0,
+        2.45
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -30,
+        45
+      ]
+    },
+    {
+      "name": "j_head",
+      "parent": "neck",
+      "child": "head",
+      "type": "hinge",
+      "anchor": [
+        1.5,
+        0,
+        4.3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -45,
+        50
+      ]
+    },
+    {
+      "name": "j_hip_fl",
+      "parent": "body",
+      "child": "leg_fl_up",
+      "type": "hinge",
+      "anchor": [
+        0.72,
+        0.26,
+        2.15
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ]
+    },
+    {
+      "name": "j_hip_fr",
+      "parent": "body",
+      "child": "leg_fr_up",
+      "type": "hinge",
+      "anchor": [
+        0.72,
+        -0.26,
+        2.15
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ]
+    },
+    {
+      "name": "j_hip_bl",
+      "parent": "body",
+      "child": "leg_bl_up",
+      "type": "hinge",
+      "anchor": [
+        -0.75,
+        0.26,
+        1.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ]
+    },
+    {
+      "name": "j_hip_br",
+      "parent": "body",
+      "child": "leg_br_up",
+      "type": "hinge",
+      "anchor": [
+        -0.75,
+        -0.26,
+        1.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ]
+    },
+    {
+      "name": "j_knee_fl",
+      "parent": "leg_fl_up",
+      "child": "leg_fl_low",
+      "type": "hinge",
+      "anchor": [
+        0.72,
+        0.26,
+        1.06
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -10,
+        90
+      ]
+    },
+    {
+      "name": "j_knee_fr",
+      "parent": "leg_fr_up",
+      "child": "leg_fr_low",
+      "type": "hinge",
+      "anchor": [
+        0.72,
+        -0.26,
+        1.06
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -10,
+        90
+      ]
+    },
+    {
+      "name": "j_knee_bl",
+      "parent": "leg_bl_up",
+      "child": "leg_bl_low",
+      "type": "hinge",
+      "anchor": [
+        -0.75,
+        0.26,
+        1.06
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -90,
+        10
+      ]
+    },
+    {
+      "name": "j_knee_br",
+      "parent": "leg_br_up",
+      "child": "leg_br_low",
+      "type": "hinge",
+      "anchor": [
+        -0.75,
+        -0.26,
+        1.06
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        -90,
+        10
+      ]
+    },
+    {
+      "name": "j_tail",
+      "parent": "body",
+      "child": "tail",
+      "type": "hinge",
+      "anchor": [
+        -1.07,
+        0,
+        2.5
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ]
+    }
+  ],
+  "clips": [
+    "walk",
+    "eat",
+    "idle"
+  ]
+}

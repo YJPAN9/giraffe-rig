@@ -1,0 +1,83 @@
+// Giraffen-Rig — BoneDry-Pipe (Z-up, Meter, Grad)
+// Laedt die Sculta-Teile und verbindet sie ueber Gelenke zu einem Rig.
+
+rig = load("../models/giraffe.glb")
+  | rig_from_parts(root="body", name="giraffe", density=900)
+  // Hals und Kopf nicken um die Y-Achse (positiv = nach vorn/unten)
+  | joint("j_neck", parent="body", child="neck", type="hinge", anchor=(0.75, 0, 2.45), axis=(0, 1, 0), range=(-30, 45))
+  | joint("j_head", parent="neck", child="head", type="hinge", anchor=(1.50, 0, 4.30), axis=(0, 1, 0), range=(-45, 50))
+  // Schultern / Hueften
+  | joint("j_hip_fl", parent="body", child="leg_fl_up", type="hinge", anchor=(0.72, 0.26, 2.15), axis=(0, 1, 0), range=(-40, 40))
+  | joint("j_hip_fr", parent="body", child="leg_fr_up", type="hinge", anchor=(0.72, -0.26, 2.15), axis=(0, 1, 0), range=(-40, 40))
+  | joint("j_hip_bl", parent="body", child="leg_bl_up", type="hinge", anchor=(-0.75, 0.26, 1.95), axis=(0, 1, 0), range=(-40, 40))
+  | joint("j_hip_br", parent="body", child="leg_br_up", type="hinge", anchor=(-0.75, -0.26, 1.95), axis=(0, 1, 0), range=(-40, 40))
+  // Knie: vorne knicken die Unterschenkel nach hinten, hinten nach vorn
+  | joint("j_knee_fl", parent="leg_fl_up", child="leg_fl_low", type="hinge", anchor=(0.72, 0.26, 1.06), axis=(0, 1, 0), range=(-10, 90))
+  | joint("j_knee_fr", parent="leg_fr_up", child="leg_fr_low", type="hinge", anchor=(0.72, -0.26, 1.06), axis=(0, 1, 0), range=(-10, 90))
+  | joint("j_knee_bl", parent="leg_bl_up", child="leg_bl_low", type="hinge", anchor=(-0.75, 0.26, 1.06), axis=(0, 1, 0), range=(-90, 10))
+  | joint("j_knee_br", parent="leg_br_up", child="leg_br_low", type="hinge", anchor=(-0.75, -0.26, 1.06), axis=(0, 1, 0), range=(-90, 10))
+  // Schwanz pendelt seitlich
+  | joint("j_tail", parent="body", child="tail", type="hinge", anchor=(-1.07, 0, 2.5), axis=(1, 0, 0), range=(-40, 40))
+  // Direkt verbundene Teile ueberlappen am Gelenk absichtlich
+  | contact_exclude("body", "neck")
+  | contact_exclude("neck", "head")
+  | contact_exclude("body", "tail")
+  | contact_exclude("body", "leg_fl_up")
+  | contact_exclude("body", "leg_fr_up")
+  | contact_exclude("body", "leg_bl_up")
+  | contact_exclude("body", "leg_br_up")
+  | contact_exclude("leg_fl_up", "leg_fl_low")
+  | contact_exclude("leg_fr_up", "leg_fr_low")
+  | contact_exclude("leg_bl_up", "leg_bl_low")
+  | contact_exclude("leg_br_up", "leg_br_low")
+
+// Alle Gelenke werden in jedem Clip angesteuert (from=to=0 haelt sie fest),
+// sonst pendeln sie physikalisch frei und der Loop schliesst nicht.
+
+// Clip "walk": Passgang wie bei echten Giraffen — linke und rechte Beinpaare gegenlaeufig
+walk = rig
+  | animate(name="walk", duration=1.2, fps=30, loop=true)
+  | actuate("j_hip_fl", from=-20, to=20, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_fr", from=20, to=-20, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_bl", from=-20, to=20, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_br", from=20, to=-20, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fl", from=35, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fr", from=0, to=35, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_bl", from=0, to=-35, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_br", from=-35, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_neck", from=-6, to=6, ease="smoothstep", cyclic=true)
+  | actuate("j_head", from=4, to=-4, ease="smoothstep", cyclic=true)
+  | actuate("j_tail", from=-18, to=18, ease="smoothstep", cyclic=true)
+
+// Clip "eat": Hals senkt sich nach vorn zu den Blaettern, Kopf nickt mit
+eat = rig
+  | animate(name="eat", duration=3.0, fps=30, loop=true)
+  | actuate("j_hip_fl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_fr", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_bl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_br", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fr", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_bl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_br", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_neck", from=-10, to=38, ease="smoothstep", cyclic=true)
+  | actuate("j_head", from=-15, to=12, ease="smoothstep", cyclic=true)
+  | actuate("j_tail", from=-25, to=25, ease="smoothstep", cyclic=true)
+
+// Clip "idle": Ruhig stehen, Schwanz pendelt, Kopf wiegt leicht
+idle = rig
+  | animate(name="idle", duration=2.4, fps=30, loop=true)
+  | actuate("j_hip_fl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_fr", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_bl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_hip_br", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fl", from=0, to=4, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_fr", from=0, to=4, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_bl", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_knee_br", from=0, to=0, ease="smoothstep", cyclic=true)
+  | actuate("j_neck", from=-3, to=3, ease="smoothstep", cyclic=true)
+  | actuate("j_head", from=-6, to=6, ease="smoothstep", cyclic=true)
+  | actuate("j_tail", from=-30, to=30, ease="smoothstep", cyclic=true)
+
+anim = pack_clips([walk, eat, idle])
+  | lint(swept_collision=true)
